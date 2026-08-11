@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="description" content="A fullscreen 30-minute focus timer with session tracking and a minimal shuffled YouTube Music player." />
+    <meta name="theme-color" content="#141513" />
+    <title>30 Minute Focus Timer</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>◉</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="ambient ambient-a" aria-hidden="true"></div>
+    <div class="ambient ambient-b" aria-hidden="true"></div>
+    <div class="edge-word edge-word-left" aria-hidden="true">TIME</div>
+    <div class="edge-word edge-word-right" aria-hidden="true">FOCUS</div>
+
+    <div class="completion-flash" id="completionFlash" aria-hidden="true">
+      <span>SESSION +1</span>
+    </div>
+
+    <main class="shell">
+      <header class="top-panel">
+        <div class="current-datetime" aria-label="Current local date and time">
+          <span id="currentDate">---</span>
+          <strong id="currentTime">--:-- --</strong>
+        </div>
+
+        <div class="header-mark" aria-hidden="true">
+          <span></span><b>30 MIN</b><span></span>
+        </div>
+
+        <button class="fullscreen-button" id="fullscreenButton" type="button" aria-label="Enter fullscreen">
+          <span class="fullscreen-icon" id="fullscreenIcon" aria-hidden="true">⛶</span>
+          <span id="fullscreenText">FULLSCREEN</span>
+        </button>
+      </header>
+
+      <section class="station-grid" aria-label="Focus station">
+        <aside class="time-rail time-rail-left" aria-label="Time remaining today, this week, month and year">
+          <div class="rail-caption">TIME REMAINING</div>
+
+          <div class="progress-stat">
+            <span>DAY LEFT</span>
+            <strong id="dayPercent">--%</strong>
+          </div>
+          <div class="progress-stat">
+            <span>WEEK LEFT</span>
+            <strong id="weekPercent">--%</strong>
+          </div>
+          <div class="progress-stat">
+            <span>MONTH LEFT</span>
+            <strong id="monthPercent">--%</strong>
+          </div>
+          <div class="progress-stat">
+            <span>YEAR LEFT</span>
+            <strong id="yearPercent">--%</strong>
+          </div>
+        </aside>
+
+        <section class="center-stage" aria-label="30-minute focus timer">
+          <div class="timer-disc" id="timerDisc">
+            <div class="progress-ring" aria-hidden="true"></div>
+            <div class="disc-grooves" aria-hidden="true"></div>
+            <div class="disc-center">
+              <span class="timer-label">FOCUS WINDOW</span>
+              <div class="timer" id="timer" aria-live="polite">30:00</div>
+              <button class="main-control" id="mainControl" type="button">
+                <span class="control-icon" id="controlIcon" aria-hidden="true">▶</span>
+                <span id="controlText">START</span>
+              </button>
+              <button class="reset-timer" id="resetTimerButton" type="button">reset</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="right-rail" aria-label="Session tracker and music player">
+          <section class="session-panel" aria-label="Completed focus sessions">
+            <div class="session-topline">
+              <div>
+                <span class="session-title">SESSIONS</span>
+                <span class="session-subtitle">completed today</span>
+              </div>
+              <button class="clear-day" id="resetAllButton" type="button" title="Reset timer and session count">CLEAR DAY</button>
+            </div>
+
+            <div class="session-counter-row">
+              <button class="counter-button" id="minusSession" type="button" aria-label="Remove one session">−</button>
+              <output class="session-count" id="sessionCount" aria-live="polite">0</output>
+              <button class="counter-button" id="plusSession" type="button" aria-label="Add one session">+</button>
+            </div>
+
+            <p class="session-note">Each 30-minute focus adds +1; use +/− to adjust.</p>
+          </section>
+
+          <section class="player-deck" id="minimalPlayer" aria-label="YouTube Music player">
+            <div class="youtube-window">
+              <div class="youtube-player-shell">
+                <div id="youtubePlayer" aria-label="YouTube player"></div>
+              </div>
+            </div>
+
+            <div class="track-console">
+              <span class="youtube-state" id="youtubeState">YOUTUBE LOADING</span>
+              <div class="track-name" id="trackName" aria-live="polite">Playlist readying…</div>
+              <div class="track-time" id="trackRemaining" aria-live="off">--:-- LEFT</div>
+
+              <div class="music-controls" aria-label="Music controls">
+                <button class="music-button" id="previousTrack" type="button" aria-label="Previous song" disabled>
+                  <span aria-hidden="true">◀◀</span>
+                </button>
+                <button class="music-button music-button-main" id="musicPlayPause" type="button" aria-label="Play music" disabled>
+                  <span id="musicPlayIcon" aria-hidden="true">▶</span>
+                </button>
+                <button class="music-button" id="nextTrack" type="button" aria-label="Next song" disabled>
+                  <span aria-hidden="true">▶▶</span>
+                </button>
+              </div>
+
+              <p class="youtube-help" id="youtubeHelp">Shuffle is automatic. No seek control.</p>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <script src="youtube.js"></script>
+    <script src="https://www.youtube.com/iframe_api"></script>
+  </body>
+</html>
